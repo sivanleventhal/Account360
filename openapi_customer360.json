@@ -2,14 +2,8 @@
   "openapi": "3.0.1",
   "info": {
     "title": "Customer360 API",
-    "version": "1.0.0",
-    "description": "Generates Customer 360 reports"
+    "version": "1.0.0"
   },
-  "servers": [
-    {
-      "url": "https://YOUR-SERVICE-URL"
-    }
-  ],
   "paths": {
     "/generate": {
       "post": {
@@ -22,14 +16,8 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "user_input": {
-                    "type": "string",
-                    "description": "Account name or asset name"
-                  },
-                  "executive_gm": {
-                    "type": "string",
-                    "description": "Executive GM free text"
-                  }
+                  "user_input": { "type": "string" },
+                  "executive_gm": { "type": "string" }
                 },
                 "required": ["user_input"]
               }
@@ -38,7 +26,19 @@
         },
         "responses": {
           "200": {
-            "description": "Generation started"
+            "description": "Generation started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "request_id": { "type": "string" },
+                    "status": { "type": "string" },
+                    "message": { "type": "string" }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -52,14 +52,27 @@
             "name": "request_id",
             "in": "path",
             "required": true,
-            "schema": {
-              "type": "string"
-            }
+            "schema": { "type": "string" }
           }
         ],
         "responses": {
           "200": {
-            "description": "Status response"
+            "description": "Status response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "request_id": { "type": "string" },
+                    "status": { "type": "string" },
+                    "message": { "type": "string" },
+                    "resolved_account": { "type": "object" },
+                    "summary": { "type": "object" },
+                    "report_path": { "type": "string" }
+                  }
+                }
+              }
+            }
           }
         }
       }
