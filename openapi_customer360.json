@@ -1,0 +1,68 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Customer360 API",
+    "version": "1.0.0",
+    "description": "Generates Customer 360 reports"
+  },
+  "servers": [
+    {
+      "url": "https://YOUR-SERVICE-URL"
+    }
+  ],
+  "paths": {
+    "/generate": {
+      "post": {
+        "operationId": "generateCustomer360",
+        "summary": "Generate Customer 360 report",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "user_input": {
+                    "type": "string",
+                    "description": "Account name or asset name"
+                  },
+                  "executive_gm": {
+                    "type": "string",
+                    "description": "Executive GM free text"
+                  }
+                },
+                "required": ["user_input"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Generation started"
+          }
+        }
+      }
+    },
+    "/status/{request_id}": {
+      "get": {
+        "operationId": "getCustomer360Status",
+        "summary": "Get generation status",
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Status response"
+          }
+        }
+      }
+    }
+  }
+}
